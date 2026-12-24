@@ -35,3 +35,49 @@
  const selected=new URLSearchParams(location.search).get('product'),radio=[...document.querySelectorAll('[name=productChoice]')].find(el=>el.value===selected);
  if(radio){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}))}
 })();
+
+(()=>{
+ const menu=document.querySelector('.picker-menu');
+ const summary=menu.querySelector('summary');
+ const form=menu.closest('form');
+ function refresh(){
+  const choice=menu.querySelector('input:checked').closest('label');
+  const parts=choice.querySelectorAll('.choice-visual,.choice-name,.choice-spec');
+  summary.replaceChildren(...Array.from(parts,item=>item.cloneNode(true)));
+  summary.setAttribute('aria-label','Sản phẩm hoặc combo, '+choice.querySelector('.choice-name').textContent);
+  summary.querySelectorAll('img').forEach(img=>img.loading='eager');
+ }
+ refresh();
+ menu.addEventListener('change',refresh);
+ menu.addEventListener('click',e=>{
+  if(e.target.matches('input')){
+   refresh();
+   menu.open=false;
+   summary.focus({preventScroll:true});
+  }
+ });
+ menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'||(e.key==='Enter'&&e.target.matches('input'))){
+   e.preventDefault();menu.open=false;summary.focus();
+  }
+ });
+ const showCombos=()=>{
+  menu.open=true;
+  requestAnimationFrame(()=>{
+   const list=menu.querySelector('.purchase-choices');
+   list.scrollTop=list.scrollHeight;
+  });
+ };
+ document.addEventListener('click',e=>{
+  if(e.target.closest('a[href="#combo"]'))showCombos();
+  else if(!menu.contains(e.target))menu.open=false;
+ });
+ if(location.hash==='#combo')showCombos();
+ menu.addEventListener('toggle',()=>{if(!menu.open)menu.querySelector('.purchase-choices').scrollTop=0});
+ document.querySelectorAll('[data-select]').forEach(link=>link.addEventListener('click',refresh));
+ form.addEventListener('reset',()=>requestAnimationFrame(refresh));
+ const floating=document.querySelector('.floating-contact');
+ if(floating&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+  floating.hidden=e.isIntersecting;
+ }).observe(form);
+})();

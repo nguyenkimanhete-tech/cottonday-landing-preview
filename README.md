@@ -11,10 +11,10 @@ Use a fresh output directory for the last command. For Cloudflare Pages direct u
 ## Working files
 
 * v2-template.html and build-v2.cjs contain the editable markup, copy, product assembly and pH diagrams.
-* original.html provides the legacy sections, review video references, order configuration, privacy policy and form runtime. Keep it as a build input.
-* asset-*.jpg and asset-logo.png are the 18 editable images used by the page. Replace files under the same names and rebuild. The second and third symptom cards use asset-odor.jpg and asset-itch.jpg respectively. The remaining two use asset-symptoms.jpg. The builder, v2-assets-extra.json and the original inline image map define image keys. The builder embeds the local asset files into both HTML outputs.
+* navigation.js, cottonday.js, gallery.js and order-config.json are the live interaction and order sources. The build never reads original.html, plan-v2.md or v2-assets-extra.json. They remain solely for historical reference.
+* asset-*.jpg and asset-logo.png are the 18 editable images used by the page. Replace files under the same names and rebuild. The second and third symptom cards use asset-odor.jpg and asset-itch.jpg respectively. The remaining two use asset-symptoms.jpg. The template defines all image keys. The builder embeds the local asset files into both HTML outputs.
 * preview-v2.css and v2-components.css control the layout and responsive styling.
-* gallery.js controls one-second autoplay, pause, swiping and keyboard navigation. The script is embedded at build time.
+* gallery.js controls one-second autoplay, pause, swiping and keyboard navigation, plus the collapsible product picker. The script is embedded at build time.
 * index.html and preview-v2.html are generated. Do not edit them by hand.
 * validate-v2.cjs checks copy, assets, navigation, galleries, scripts and order form defaults.
 * serve-local.cjs runs the local preview and responsive test page at http://127.0.0.1:5582/qa.

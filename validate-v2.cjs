@@ -30,3 +30,7 @@ for(const [key,data] of Object.entries(assets)){
 }
 
 assert.deepEqual([...html.matchAll(/class="symptom-symbol symbol-\d"[^>]*><img data-asset="([^"]+)"/g)].map(m=>m[1]),['symptoms','odor','itch','symptoms']);
+
+assert(html.includes('class="picker-menu"'));
+assert(!html.includes('class="silk"'));
+assert.equal((html.match(/class="buyer-details"/g)||[]).length,1);
