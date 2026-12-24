@@ -10,7 +10,11 @@ for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<sectio
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'Repeated HTML IDs');
 for(const m of html.matchAll(/href="#([^\"]+)"/g))assert(ids.includes(m[1]),'Missing anchor '+m[1]);
 assert(!/href="index\.html[?#]/.test(html));
-assert(html.includes('Không cần phức tạp hóa, chỉ cần chú ý vệ sinh nhẹ nhàng, lựa chọn những sản phẩm phù hợp với <span class="co-be">&quot;cô bé&quot;</span> để thay đổi mỗi ngày'));
+assert(html.includes("Không cần quá phức tạp, chỉ cần chú ý vệ sinh nhẹ nhàng, lựa chọn những sản phẩm phù hợp với <span class=\"co-be\">“cô bé”</span> để thay đổi mỗi ngày"));
+assert(!html.includes('class="ingredient-line"'));
+assert(html.includes("Giữ khô thoáng, dễ chịu"));
+assert(html.includes("Duy trì độ ẩm, chăm sóc dịu nhẹ"));
+assert(html.includes("Chủ động theo dõi độ pH"));
 assert(html.includes('Đôi khi, những thay đổi nhỏ ở <span class="co-be">&quot;cô bé&quot;</span> cũng khiến bạn thấy khó chịu và thiếu tự tin.'));
 const assets=JSON.parse(html.match(/<script id="cottonday-assets"[^>]*>([\s\S]*?)<\/script>/)[1]);for(const m of html.matchAll(/data-asset="([^\"]+)"/g))assert(assets[m[1]],m[1]);
 const config=JSON.parse(html.match(/<script id="cottonday-config"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.equal(config.leadEndpoint,'');assert(html.includes("form-action 'none'"));assert(html.includes('type="submit" disabled'));
