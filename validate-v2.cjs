@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 assert(html.includes('cottonday-v2-complete-20261223'));
 assert.equal((html.match(/data-gallery>/g)||[]).length,2);
-assert.equal((html.match(/class="drive-link"/g)||[]).length,5);
+assert.equal((html.match(/<video playsinline/g)||[]).length,5);
 assert.equal((html.match(/name="productChoice"/g)||[]).length,6);
 assert.equal((html.match(/<section/g)||[]).length,12);
 assert(!/<summary>Thành phần thảo mộc/.test(html));
@@ -44,3 +44,10 @@ assert(html.includes('Chọn sản phẩm phù hợp với nhu cầu của bạn
 assert.equal((html.match(/data-mode="/g)||[]).length,2);
 assert(!html.includes('Sản phẩm hoặc combo'));
 assert(html.indexOf('id="contact"')>html.indexOf('<footer'));
+assert(!html.includes('drive.google.com'));
+assert.equal((html.match(/aria-controls="answers"/g)||[]).length,5);
+for(let n=1;n<=5;n++){
+ const file='previews/review-'+n+'.mp4';
+ assert(html.includes('data-src="'+file+'"'));
+ assert(fs.statSync(__dirname+'/'+file).size>10000);
+}

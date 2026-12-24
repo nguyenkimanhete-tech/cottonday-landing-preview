@@ -44,3 +44,33 @@ radios.forEach(r=>r.addEventListener('change',()=>{if(r.checked)pick(r.value)}))
 document.querySelectorAll('[data-select]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.select)));
 document.getElementById('purchase-form').addEventListener('reset',()=>requestAnimationFrame(()=>pick(select.value)));
 })();
+
+(()=>{
+ const questions=[...document.querySelectorAll('.faq-list button')];
+ const answers=document.querySelectorAll('#answers p');
+ questions.forEach((button,index)=>button.addEventListener('click',()=>{
+  questions.forEach((item,i)=>{
+   item.setAttribute('aria-pressed',String(i===index));
+   answers[i].toggleAttribute('inert',i!==index);
+  });
+ }));
+ const videos=document.querySelectorAll('.review-person video');
+ videos.forEach(video=>{
+  const box=video.parentElement,play=box.querySelector('button');
+  video.controls=false;
+  play.addEventListener('click',()=>{
+   if(!video.getAttribute('src')||video.error)video.src=video.dataset.src;
+   video.controls=true;
+   box.classList.add('started');
+   video.play().catch(()=>{
+    if(video.error){
+     box.classList.remove('started');
+     video.controls=false;
+     play.textContent='↻';
+     play.setAttribute('aria-label','Thử phát lại');
+    }
+   });
+  });
+  video.addEventListener('play',()=>videos.forEach(other=>{if(other!==video)other.pause()}));
+ });
+})();

@@ -260,10 +260,49 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 .picker-menu .options:last-child .purchase-choice{grid-template-columns:32% 1fr 17px;padding-block:16px}
 .picker-menu .options:last-child .choice-visual{height:86px}
 .review-video a{display:block;width:100%;text-decoration:none}
-.review-video strong,.drive-link{display:block;text-align:center;padding:10px 2px;font-size:clamp(12px,1vw,15px)}
+.review-video strong{display:block;text-align:center;padding:10px 2px;font-size:clamp(12px,1vw,15px)}
 .review-video strong{color:white;background:var(--plum);margin-top:auto}
 .review-video a:first-child{display:flex;flex:1;flex-direction:column}
 .review-video a:hover{text-decoration:underline}
 .review-video a:focus-visible{outline-offset:-3px}
 .herbs .featured-herbs .nutrient{background-image:url(ingredients.webp);background-size:300% 300%;width:clamp(78px,9vw,120px);height:auto;aspect-ratio:1}
 #brand .choice button{text-align:center}
+
+.faq-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px 12px;text-align:left;font:inherit;font-weight:500;line-height:1.5;border:0;border-bottom:1px solid #e4d5e8;background:transparent;color:var(--plum);cursor:pointer}
+.faq-list button:after{content:'↓';flex:none}
+.faq-list button[aria-pressed=true]{background:#f2e1f2;color:#782d70;border-radius:12px}
+#answers{display:grid;padding:20px;margin-top:16px;background:#fff8fc;border-left:3px solid #b56296;border-radius:4px 16px 16px 4px}
+#answers p{grid-area:1/1;margin:0;font-size:15px;line-height:1.7}
+#answers [inert]{visibility:hidden}
+.review-person video{display:block;width:100%;height:100%;object-fit:contain;background:#201326}
+.review-person:not(.started) video{object-fit:cover}
+.review-person small{position:absolute;right:8px;bottom:8px;background:#201326bb;color:white;padding:3px 7px;border-radius:6px}
+.review-play{width:48px;height:48px;cursor:pointer}
+.started :is(.review-play,small){display:none}
+.review-video .review-caption{flex:1}
+.review-video strong{font-size:clamp(11px,1vw,14px)}
+.review-video{cursor:default}
+:is(.signal,.solution-card,.variants a,#products a,.herbs li,.faq-list button,.purchase-choice,.review-video,.benefit-list li){
+ transition:background-color .25s,color .25s,box-shadow .25s,translate .25s,opacity .5s,transform .4s;
+}
+.signal,.solution-card,.variants a,.benefit-list li,.herbs li{border-radius:14px}
+:is(.care-mark,.nutrient,#products img,.review-play){transition:scale .3s,background-color .25s}
+:is(.signal,.solution-card,.variants a,#products a,.herbs li,.faq-list button,.purchase-choice,.review-video,.benefit-list li):is(:focus-visible,:active){
+ background-color:#f6e4f1;color:#762762;
+}
+@media(hover:hover){
+ :is(.signal,.solution-card,.variants a,#products a,.herbs li,.faq-list button,.picker-menu .purchase-choice,.review-video,.benefit-list li):hover{
+  background-color:#faeaf5;color:#72245c;box-shadow:0 9px 26px #57255818;translate:0 -3px;
+ }
+ :is(.solution-card,.herbs li,#products a,.review-person):hover :is(.care-mark,.nutrient,img,.review-play){scale:1.055}
+ #brand .choice button:hover{background-color:#fffc;color:#8b315d}
+ .review-video:has(.started):hover,.faq-list button:hover{translate:none;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body *,body *:before,body *:after{transition:none!important;animation:none!important}
+ body :is(.signal,.solution-card,.variants a,.variants img,#products a,#products img,.herbs li,.nutrient,.care-mark,.faq-list button,.purchase-choice,.review-video,.benefit-list li,.review-play){translate:none!important;scale:1!important}
+ .review-video:hover,#brand .variants a:hover img{transform:none}
+}
+.review-video:hover{transform:none}
+@media (prefers-reduced-motion:reduce){.review-video:hover,.solution-card:hover h3:after{transform:none!important}}
