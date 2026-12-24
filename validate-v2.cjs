@@ -35,3 +35,8 @@ assert(html.includes('class="picker-menu"'));
 assert(html.includes('<div class="silk" aria-hidden="true"><img data-asset="brandSilk"'));
 assert(!html.match(/<section id="brand">[\s\S]*?<\/section>/)[0].includes('data-asset="symptoms"'));
 assert.equal((html.match(/class="buyer-details"/g)||[]).length,1);
+
+assert(html.includes('Chọn sản phẩm phù hợp với nhu cầu của bạn'));
+assert.equal((html.match(/data-mode="/g)||[]).length,2);
+assert(!html.includes('Sản phẩm hoặc combo'));
+assert(html.indexOf('id="contact"')>html.indexOf('<footer'));

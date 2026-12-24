@@ -38,46 +38,45 @@
 
 (()=>{
  const menu=document.querySelector('.picker-menu');
- const summary=menu.querySelector('summary');
+
  const form=menu.closest('form');
+ const buttons=[...menu.querySelectorAll('[data-mode]')];
+ const inputs=[...menu.querySelectorAll('input[name=productChoice]')];
+ const group=input=>input.value.startsWith('combo-')?'combo':'single';
+ const last={};
  function refresh(){
-  const choice=menu.querySelector('input:checked').closest('label');
-  const parts=choice.querySelectorAll('.choice-visual,.choice-name,.choice-spec');
-  summary.replaceChildren(...Array.from(parts,item=>item.cloneNode(true)));
-  summary.setAttribute('aria-label','Sản phẩm hoặc combo, '+choice.querySelector('.choice-name').textContent);
-  summary.querySelectorAll('img').forEach(img=>img.loading='eager');
+  const selected=inputs.find(input=>input.checked);
+  if(!selected)return;
+  const active=group(selected);
+  last[active]=selected;
+  menu.dataset.active=active;
+  for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.mode===active));
+  for(const input of inputs){
+   input.disabled=group(input)!==active;
+   input.closest('label').hidden=input.disabled;
+  }
  }
- refresh();
+ function switchMode(mode){
+  const next=last[mode]||inputs.find(input=>group(input)===mode);
+  next.disabled=false;
+  next.checked=true;
+  next.dispatchEvent(new Event('change',{bubbles:true}));
+ }
  menu.addEventListener('change',refresh);
- menu.addEventListener('click',e=>{
-  if(e.target.matches('input')){
-   refresh();
-   menu.open=false;
-   summary.focus({preventScroll:true});
-  }
- });
- menu.addEventListener('keydown',e=>{
-  if(e.key==='Escape'||(e.key==='Enter'&&e.target.matches('input'))){
-   e.preventDefault();menu.open=false;summary.focus();
-  }
- });
- const showCombos=()=>{
-  menu.open=true;
-  requestAnimationFrame(()=>{
-   const list=menu.querySelector('.purchase-choices');
-   list.scrollTop=list.scrollHeight;
-  });
- };
- document.addEventListener('click',e=>{
-  if(e.target.closest('a[href="#combo"]'))showCombos();
-  else if(!menu.contains(e.target))menu.open=false;
- });
- if(location.hash==='#combo')showCombos();
- menu.addEventListener('toggle',()=>{if(!menu.open)menu.querySelector('.purchase-choices').scrollTop=0});
- document.querySelectorAll('[data-select]').forEach(link=>link.addEventListener('click',refresh));
+ buttons.forEach(button=>button.addEventListener('click',()=>switchMode(button.dataset.mode)));
+ document.querySelectorAll('a[href="#combo"]').forEach(a=>a.addEventListener('click',()=>switchMode('combo')));
+ document.querySelectorAll('[data-select]').forEach(a=>a.addEventListener('click',refresh));
  form.addEventListener('reset',()=>requestAnimationFrame(refresh));
+ refresh();
+ if(location.hash==='#combo')switchMode('combo');
  const floating=document.querySelector('.floating-contact');
- if(floating&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>{
-  floating.hidden=e.isIntersecting;
- }).observe(form);
+ if(floating&&'IntersectionObserver' in window){
+  const visible=new Set();
+  const observer=new IntersectionObserver(entries=>{
+   for(const e of entries)if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);
+   floating.hidden=visible.size>0;
+  });
+  observer.observe(form);
+  observer.observe(document.querySelector('footer'));
+ }
 })();
