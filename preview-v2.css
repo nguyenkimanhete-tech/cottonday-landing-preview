@@ -194,7 +194,6 @@ figure{margin:6px 0 24px}
 .feature details{margin-top:30px}
 .buy{gap:14px;font-size:clamp(12px,3.5vw,14px)}
 }
-.hero-approved img{mask-image:none;-webkit-mask-image:none}
 .section-head h2{max-width:100%;text-wrap:pretty}
 .section-head p,.solution-closing{text-align:justify;text-align-last:left}
 .solution-copy h3{line-height:1.35;min-height:2.7em}
