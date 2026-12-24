@@ -1,0 +1,19 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+assert(html.includes('cottonday-v2-complete-20261223'));
+assert.equal((html.match(/data-gallery>/g)||[]).length,4);
+assert.equal((html.match(/data-video=/g)||[]).length,5);
+assert.equal((html.match(/name="productChoice"/g)||[]).length,6);
+assert.equal((html.match(/<section/g)||[]).length,12);
+assert(!/<summary>Thành phần thảo mộc/.test(html));
+for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'))[0];assert(s.includes('data-gallery'));assert(s.includes('Herbs'));assert(!s.includes('<details>'))}
+const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'Repeated HTML IDs');
+for(const m of html.matchAll(/href="#([^\"]+)"/g))assert(ids.includes(m[1]),'Missing anchor '+m[1]);
+assert(!/href="index\.html[?#]/.test(html));
+assert(html.includes('Không cần phức tạp hóa, chỉ cần chú ý vệ sinh nhẹ nhàng, lựa chọn những sản phẩm phù hợp với <span class="co-be">&quot;cô bé&quot;</span> để thay đổi mỗi ngày'));
+assert(html.includes('Đôi khi, những thay đổi nhỏ ở <span class="co-be">&quot;cô bé&quot;</span> cũng khiến bạn thấy khó chịu và thiếu tự tin.'));
+const assets=JSON.parse(html.match(/<script id="cottonday-assets"[^>]*>([\s\S]*?)<\/script>/)[1]);for(const m of html.matchAll(/data-asset="([^\"]+)"/g))assert(assets[m[1]],m[1]);
+const config=JSON.parse(html.match(/<script id="cottonday-config"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.equal(config.leadEndpoint,'');assert(html.includes("form-action 'none'"));assert(html.includes('type="submit" disabled'));
+for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!m[1].includes('application/json'))new vm.Script(m[2]);
+assert.equal(html,fs.readFileSync(__dirname+'/preview-v2.html','utf8'));
+console.log(JSON.stringify({verified:true,bytes:Buffer.byteLength(html),sections:12,galleries:4,reviewVideos:5,leadConnected:false}));

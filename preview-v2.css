@@ -48,7 +48,7 @@ h3{font-size:clamp(21px,1.7vw,27px);letter-spacing:-.02em;line-height:1.2}
 .problem-bridge{border-top:1px solid var(--rule);padding-top:20px}
 .problem-bridge small{display:block;margin-top:8px;font-weight:500}
 .soft-solutions{background:linear-gradient(#f7eff8,#fffafa);padding:clamp(76px,7vw,120px) 0}
-.section-head,.solution-closing{text-align:center;margin:auto;max-width:780px}
+.section-head,.solution-closing{text-align:left;margin:0;max-width:none}
 .section-head h2{margin-bottom:24px}
 .section-head p+p{margin-top:12px}
 .solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:54px 0}
@@ -141,7 +141,7 @@ figure{margin:6px 0 24px}
 .stage{position:relative;isolation:isolate;display:grid;align-content:center;min-height:520px}
 .halo{position:absolute;inset:0;margin:auto;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 28%,#fff 10%,#e6ccf6 66%,#f9effb 75%);box-shadow:inset 0 2px 5px #fff,0 0 65px #caa7ed42;z-index:-1}
 .halo:before{content:"";position:absolute;inset:6%;border:1px solid #ffffffc4;border-radius:50%}
-.pack{width:100%;display:block;mix-blend-mode:multiply;transform:rotate(-5deg);transition:transform .85s cubic-bezier(.2,.7,.3,1)}
+.pack{width:100%;display:block;mix-blend-mode:normal;transform:rotate(-5deg);transition:transform .85s cubic-bezier(.2,.7,.3,1)}
 .stage:hover .pack{transform:translateY(-9px) rotate(-1deg)}
 .stage p{text-align:center;font-size:14px;margin-top:42px;color:#4b315a}
 .intro{display:flex;gap:16px;align-items:center;max-width:425px;color:var(--plum);font-size:18px}
@@ -157,7 +157,7 @@ figure{margin:6px 0 24px}
 .feature summary::-webkit-details-marker{display:none}
 .feature details img{display:block;width:min(100%,870px);margin:0 auto 22px}
 #ginseng{background:radial-gradient(ellipse at 82% 50%,#f8cdcc,transparent 52%),#fff5ee;--accent:#924238}
-#ginseng h2{text-align:center}
+#ginseng h2{text-align:left}
 #ginseng h2 em{color:var(--accent);font-size:clamp(52px,6vw,85px);margin-bottom:40px}
 #ginseng .stage{order:1}
 #ginseng .halo{border-radius:48% 48% 6px 6px;background:linear-gradient(150deg,#fff9e7,#f3baa8);box-shadow:inset 0 2px 8px white}
@@ -184,7 +184,7 @@ figure{margin:6px 0 24px}
 .feature{padding:56px 0}
 #snow-lotus .spread,.story{display:flex;flex-direction:column;align-items:stretch}
 #snow-lotus .story{display:contents}
-#snow-lotus h2{order:-1;text-align:center}
+#snow-lotus h2{order:-1;text-align:left}
 .feature h2{font-size:20px}
 .feature h2 em,#ginseng h2 em{font-size:clamp(39px,11vw,55px);margin-bottom:24px}
 .stage{width:min(94%,440px);margin:0 auto 26px;min-height:0;aspect-ratio:1}
@@ -194,3 +194,13 @@ figure{margin:6px 0 24px}
 .feature details{margin-top:30px}
 .buy{gap:14px;font-size:clamp(12px,3.5vw,14px)}
 }
+.hero-approved img{mask-image:none;-webkit-mask-image:none}
+.section-head h2{max-width:100%;text-wrap:pretty}
+.section-head p,.solution-closing{text-align:justify;text-align-last:left}
+.solution-copy h3{line-height:1.35;min-height:2.7em}
+.solution-copy>p:not(.ingredient-line){min-height:3.3em}
+.symptom-card:focus-visible{padding-left:12px;background:linear-gradient(90deg,#f7eaf7,transparent);outline:2px solid #96357c;outline-offset:4px}
+.phrase-together{white-space:nowrap}
+.stage p{text-align:left}
+@media(min-width:761px) and (max-width:1100px){.solution-copy h3{min-height:4.05em}}
+@media(max-width:760px){.solution-copy h3,.solution-copy>p:not(.ingredient-line){min-height:0}}
