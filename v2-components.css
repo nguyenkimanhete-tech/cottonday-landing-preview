@@ -269,8 +269,8 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 #brand .choice button{text-align:center}
 
 .faq-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px 12px;text-align:left;font:inherit;font-weight:500;line-height:1.5;border:0;border-bottom:1px solid #e4d5e8;background:transparent;color:var(--plum);cursor:pointer}
-.faq-list button:after{content:'↓';flex:none}
-.faq-list button[aria-pressed=true]{background:#f2e1f2;color:#782d70;border-radius:12px}
+.faq-list button:after{content:'+';flex:none}
+.faq-list button[aria-expanded=true]{background:#f2e1f2;color:#782d70;border-radius:12px}
 #answers{display:grid;padding:20px;margin-top:16px;background:#fff8fc;border-left:3px solid #b56296;border-radius:4px 16px 16px 4px}
 #answers p{grid-area:1/1;margin:0;font-size:15px;line-height:1.7}
 #answers [inert]{visibility:hidden}
@@ -306,3 +306,20 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 }
 .review-video:hover{transform:none}
 @media (prefers-reduced-motion:reduce){.review-video:hover,.solution-card:hover h3:after{transform:none!important}}
+
+.catalog{--bar-height:72px}
+.product-bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:var(--bar-height);margin-bottom:calc(-1 * var(--bar-height));padding:6px max(10px,calc((100% - 920px)/2));gap:6px;background:#fff9ffed;backdrop-filter:blur(14px);box-shadow:0 4px 18px #42165614}
+.product-bar[inert]{visibility:hidden}
+.product-bar a{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px;border-radius:12px;line-height:1.25;font-size:15px;font-weight:600;color:var(--plum);transition:background-color .2s,color .2s}
+.product-bar img{width:60px;height:40px;object-fit:contain}
+.product-bar a:hover{background:#fae5f5}
+.product-bar a[aria-current=true]{background:#f4e1f5;color:#682263;box-shadow:inset 0 -3px #963971}
+.catalog .feature{padding-top:calc(var(--bar-height) + 26px)}
+.catalog .feature :focus{scroll-margin-top:calc(var(--bar-height) + 12px)}
+.faq-list button[aria-expanded=true]:after{content:'−'}
+#answers{margin:0 0 8px;border-radius:0 0 12px 12px}
+@media(max-width:760px){
+ .product-bar{gap:3px;padding:5px 4px}
+ .product-bar a{flex-direction:column;font-size:clamp(10px,2.85vw,13px);gap:3px;padding:2px;text-align:center}
+ .product-bar img{height:30px;width:52px}
+}

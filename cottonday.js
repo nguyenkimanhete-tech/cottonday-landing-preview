@@ -49,10 +49,12 @@ document.getElementById('purchase-form').addEventListener('reset',()=>requestAni
  const questions=[...document.querySelectorAll('.faq-list button')];
  const answers=document.querySelectorAll('#answers p');
  questions.forEach((button,index)=>button.addEventListener('click',()=>{
+  button.after(document.getElementById('answers'));
   questions.forEach((item,i)=>{
-   item.setAttribute('aria-pressed',String(i===index));
+   item.setAttribute('aria-expanded',String(i===index));
    answers[i].toggleAttribute('inert',i!==index);
   });
+  if(button.getBoundingClientRect().top<0)button.scrollIntoView({block:'nearest'});
  }));
  const videos=document.querySelectorAll('.review-person video');
  videos.forEach(video=>{

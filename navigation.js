@@ -22,8 +22,18 @@ if(motion.matches && 'IntersectionObserver' in window){
 }
 
 (()=>{
- const panels=[...document.querySelectorAll('main>.feature')];
- const links=document.querySelectorAll('#products nav a');
+ const panels=[...document.querySelectorAll('.catalog>.feature')];
+ const links=document.querySelectorAll('#products nav a,.product-bar a');
+ const catalog=document.querySelector('.catalog');
+ const bar=catalog.querySelector('.product-bar');
+ function updateBar(){
+  const bounds=catalog.getBoundingClientRect();
+  bar.toggleAttribute('inert',bounds.top>1 || bounds.bottom<=bar.offsetHeight);
+ }
+ window.addEventListener('scroll',updateBar,{passive:true});
+ window.addEventListener('resize',updateBar);
+ window.addEventListener('load',updateBar);
+ updateBar();
  function select(hash){
   const current=panels.find(el=>'#'+el.id===hash);
   if(!current)return;
