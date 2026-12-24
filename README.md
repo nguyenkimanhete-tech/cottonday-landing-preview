@@ -6,7 +6,7 @@ Use Node.js with no external packages. Run these commands in the project root.
     node validate-v2.cjs
     node build-pages.cjs dist
 
-Use a fresh output directory for the last command. For Cloudflare Pages direct upload, zip index.html, preview-v2.css and v2-components.css at the archive root. GitHub Pages serves the repository root.
+Use a fresh output directory for the last command. For Cloudflare Pages direct upload, zip all files from dist (including WebP thumbnails) at the archive root. GitHub Pages serves the repository root.
 
 ## Working files
 

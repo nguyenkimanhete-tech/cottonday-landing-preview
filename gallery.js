@@ -5,28 +5,6 @@
   const prev=gallery.querySelector('[data-gallery-prev]'),next=gallery.querySelector('[data-gallery-next]');let active=0,pending=false;
   const sync=()=>{active=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/(track.clientWidth||1))));dots.forEach((button,i)=>button.setAttribute('aria-current',String(i===active)))};
   const go=index=>track.scrollTo({left:((index+slides.length)%slides.length)*track.clientWidth,behavior:reduced?'auto':'smooth'});
-  const toggle=gallery.querySelector('[data-play]');
-  const intervalMs=1000;
-  let paused=false, visible=false, timer, touching=false;
-  function schedule(){
-   clearTimeout(timer);
-   toggle.textContent=paused?'▶':'Ⅱ';
-   toggle.setAttribute('aria-label',paused?'Tự động chuyển ảnh':'Tạm dừng chuyển ảnh');
-   if(!paused && visible && !document.hidden && !touching)
-    timer=setTimeout(()=>{go(active+1);schedule()},intervalMs);
-  }
-  toggle.addEventListener('click',()=>{paused=!paused;schedule()});
-  track.addEventListener('touchstart',()=>{touching=true;schedule()},{passive:true});
-  for(const event of ['touchend','touchcancel'])
-   track.addEventListener(event,()=>{touching=false;schedule()},{passive:true});
-  gallery.addEventListener('click',e=>{if(!toggle.contains(e.target))schedule()});
-  track.addEventListener('keydown',schedule);
-  document.addEventListener('visibilitychange',schedule);
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-   visible=entry.isIntersecting;schedule();
-  }).observe(track);
-  else visible=true;
-  schedule();
   prev?.addEventListener('click',()=>go(active-1));next?.addEventListener('click',()=>go(active+1));dots.forEach((button,i)=>button.addEventListener('click',()=>go(i)));
   track.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{sync();pending=false})}},{passive:true});
   track.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(active+(event.key==='ArrowRight'?1:-1))}});

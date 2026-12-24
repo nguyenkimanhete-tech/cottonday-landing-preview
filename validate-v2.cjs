@@ -1,12 +1,14 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 assert(html.includes('cottonday-v2-complete-20261223'));
-assert.equal((html.match(/data-gallery>/g)||[]).length,4);
+assert.equal((html.match(/data-gallery>/g)||[]).length,2);
 assert.equal((html.match(/data-video=/g)||[]).length,5);
 assert.equal((html.match(/name="productChoice"/g)||[]).length,6);
 assert.equal((html.match(/<section/g)||[]).length,12);
 assert(!/<summary>Thành phần thảo mộc/.test(html));
-for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'))[0];assert(s.includes('data-gallery'));assert(s.includes('Herbs'));assert(!s.includes('<details>'))}
+for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'))[0];assert.equal((s.match(/Herbs/g)||[]).length,14);const [top,more]=s.split('<details class="more-herbs">');
+assert.equal(top.match(/Herbs/g).length,4);
+assert.equal(more.match(/Herbs/g).length,10)}
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'Repeated HTML IDs');
 for(const m of html.matchAll(/href="#([^\"]+)"/g))assert(ids.includes(m[1]),'Missing anchor '+m[1]);
 assert(!/href="index\.html[?#]/.test(html));
@@ -20,16 +22,18 @@ const assets=JSON.parse(html.match(/<script id="cottonday-assets"[^>]*>([\s\S]*?
 const config=JSON.parse(html.match(/<script id="cottonday-config"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.equal(config.leadEndpoint,'');assert(html.includes("form-action 'none'"));assert(html.includes('type="submit" disabled'));
 for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!m[1].includes('application/json'))new vm.Script(m[2]);
 assert.equal(html,fs.readFileSync(__dirname+'/preview-v2.html','utf8'));
-console.log(JSON.stringify({verified:true,bytes:Buffer.byteLength(html),sections:12,galleries:4,reviewVideos:5,leadConnected:false}));
+console.log(JSON.stringify({verified:true,bytes:Buffer.byteLength(html),sections:12,galleries:2,reviewVideos:5,leadConnected:false}));
 
-assert.equal((html.match(/<button type="button" data-play/g)||[]).length,4);
-assert(html.includes('const intervalMs=1000;'));
+assert(!html.includes('data-play'));
+assert(!html.includes('intervalMs'));
 for(const [key,data] of Object.entries(assets)){
  const path=__dirname+'/asset-'+key+(key==='logo'?'.png':'.jpg');
  assert.equal(fs.readFileSync(path).toString('base64'),data.split(',')[1],key);
 }
 
-assert.deepEqual([...html.matchAll(/class="symptom-symbol symbol-\d"[^>]*><img data-asset="([^"]+)"/g)].map(m=>m[1]),['symptoms','odor','itch','symptoms']);
+assert.equal((html.match(/class="bloom"/g)||[]).length,1);
+assert.equal((html.match(/class="signal reveal-item"/g)||[]).length,4);
+assert.equal((html.match(/class="care-mark"/g)||[]).length,3);
 
 assert(html.includes('class="picker-menu"'));
 assert(html.includes('<div class="silk" aria-hidden="true"><img data-asset="brandSilk"'));

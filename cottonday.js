@@ -9,8 +9,8 @@
  const videoDialog=document.getElementById('video-dialog'),frame=videoDialog.querySelector('iframe');
  document.querySelectorAll('[data-video]').forEach(button=>button.addEventListener('click',()=>{
   document.getElementById('video-title').textContent=button.dataset.title;
-  frame.src='https://drive.google.com/file/d/'+button.dataset.video+'/preview';
-  videoDialog.querySelector('.video-fallback').href='https://drive.google.com/file/d/'+button.dataset.video+'/view';
+  frame.src='https://www.tiktok.com/player/v1/'+button.dataset.video+'?autoplay=1&rel=0';
+  videoDialog.querySelector('.video-fallback').href='https://www.tiktok.com/@'+button.dataset.author+'/video/'+button.dataset.video;
   videoDialog.showModal();
  }));
  videoDialog.addEventListener('close',()=>frame.removeAttribute('src'));

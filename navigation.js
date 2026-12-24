@@ -26,3 +26,23 @@ if(motion.matches && 'IntersectionObserver' in window){
  }));
  document.querySelectorAll('.solution-card,.symptom-card,.product-gallery,.story,.review-video,.order-form').forEach(el=>io.observe(el));
 }
+
+(()=>{
+ const panels=[...document.querySelectorAll('main>.feature')];
+ const links=document.querySelectorAll('#products nav a');
+ function select(hash){
+  const current=panels.find(el=>'#'+el.id===hash);
+  if(!current)return;
+  panels.forEach(el=>el.hidden=el!==current);
+  links.forEach(link=>link.setAttribute('aria-current',String(link.hash===hash)));
+ }
+ select(panels.some(el=>'#'+el.id===location.hash)?location.hash:'#snow-lotus');
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(link&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)select(link.hash);
+ });
+ window.addEventListener('hashchange',()=>{
+  select(location.hash);
+  panels.find(el=>'#'+el.id===location.hash)?.scrollIntoView();
+ });
+})();
