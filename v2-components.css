@@ -51,3 +51,5 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 .symbol-2 img,.symbol-3 img{top:-103%}
 @media(max-width:1100px){.symptom-card:before{display:none}}
 @media(max-width:760px){.symptom-symbol{width:clamp(78px,23vw,104px);align-self:flex-start}}
+
+.symptom-symbol:is(.symbol-1,.symbol-2) img{inset:0;width:100%;height:100%;object-fit:cover}

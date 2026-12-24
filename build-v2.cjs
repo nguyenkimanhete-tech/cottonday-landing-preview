@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
 const original=read('original.html');
-const assets={...JSON.parse(original.match(/<script id="cottonday-assets" type="application\/json">([\s\S]*?)<\/script>/)[1]),...JSON.parse(read('v2-assets-extra.json'))};
+const assets={odor:null,itch:null,...JSON.parse(original.match(/<script id="cottonday-assets" type="application\/json">([\s\S]*?)<\/script>/)[1]),...JSON.parse(read('v2-assets-extra.json'))};
 // Editable source photos override legacy inline data.
 for(const key of Object.keys(assets)){
  const ext=key==='logo'?'png':'jpg';
@@ -20,12 +20,17 @@ const icon=i=>'<svg class="ph-icon" aria-hidden="true" viewBox="0 0 64 64" fill=
 const diagram='<div class="ph-diagram"><strong>Hướng dẫn đọc kết quả pH</strong>'+steps.map((label,i)=>'<div>'+icon(i)+'<span>'+(i+1)+'. '+label+'</span></div>').join('')+'</div>';
 const gallery=(id,name,slides,spec)=>`<div class="product-gallery" role="region" aria-label="Ảnh ${name}" data-gallery><div class="gallery-track" tabindex="0" aria-label="Cuộn ảnh ${name}">${slides.map(([key,alt])=>`<div class="gallery-slide slide-${key}">${key==="diagram"?diagram:image(key,alt)}</div>`).join('')}</div>${slides.length>1?`<div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Ảnh trước của ${name}">←</button><div class="gallery-dots"><button type="button" data-play aria-label="Tạm dừng chuyển ảnh">Ⅱ</button>${slides.map((s,i)=>`<button type="button" data-gallery-index="${i}" aria-label="Ảnh ${i+1}: ${s[1]}" aria-current="${i===0?'true':'false'}">${i+1}</button>`).join('')}</div><button type="button" data-gallery-next aria-label="Ảnh tiếp theo của ${name}">→</button></div>`:''}<p class="gallery-spec">${spec}</p></div>`;
 let html=read('v2-template.html');
-html=html.replace('<link rel="stylesheet" href="preview-v2.css">','<link rel="stylesheet" href="preview-v2.css?v=24b"><link rel="stylesheet" href="v2-components.css?v=24c">');
+html=html.replace('<link rel="stylesheet" href="preview-v2.css">','<link rel="stylesheet" href="preview-v2.css?v=24b"><link rel="stylesheet" href="v2-components.css?v=24d">');
 html=html.replace('<title>V2 · Cottonday |','<title>Cottonday |').replace('<body>','<body data-version="cottonday-v2-complete-20261223">');
 html=html.replace('<p>Đôi khi chỉ là vài thay đổi nhỏ cũng đủ làm bạn mất tự tin suốt cả ngày:</p>','<p>Đôi khi, những thay đổi nhỏ ở <span class="co-be">&quot;cô bé&quot;</span> cũng khiến bạn thấy khó chịu và thiếu tự tin.</p>');
 html=html.replace('khẽ lên tiếng','lên tiếng');
 html=html.replace(/<figure>[\s\S]*?<\/figure>/,'');
-let symptom=0;html=html.replace(/<article class="symptom-card reveal-item" tabindex="0">/g,all=>all+`<div class="symptom-symbol symbol-${symptom++}" aria-hidden="true">${image('symptoms','')}</div>`);
+const symptomKeys=['symptoms','odor','itch','symptoms'];
+let symptom=0;
+html=html.replace(/<article class="symptom-card reveal-item" tabindex="0">/g,all=>{
+ const index=symptom++;
+ return all+'<div class="symptom-symbol symbol-'+index+'" aria-hidden="true">'+image(symptomKeys[index],'')+'</div>';
+});
 const products=[['snow-lotus','Snow Lotus Pad',[['snow','Snow Lotus Pad'],['snowHerbs','Thành phần thảo mộc Snow Lotus Pad']],'160mm · 2 chiếc/hộp · Đóng gói riêng'],['ginseng','Ginseng Pad',[['ginseng','Ginseng Pad'],['ginsengHerbs','Thành phần thảo mộc Ginseng Pad']],'160mm · 2 chiếc/hộp · Đóng gói riêng']];
 for(const [id,name,slides,spec] of products){const re=new RegExp('<section class="feature" id="'+id+'">[\\s\\S]*?<\\/section>');let s=html.match(re)[0];s=s.replace(/<div class="stage">[\s\S]*?<\/div>\s*<div class="story">/,()=>gallery(id,name,slides,spec)+'<div class="story">');s=s.replace(/\s*<details>[\s\S]*?<\/details>/,'');html=html.replace(re,()=>s)}
 const productSection=(id,name,subtitle,slides,spec)=>{const source=section(id);const points=source.match(/<ul class="benefit-list">[\s\S]*?<\/ul>/)[0];const intro=source.match(/<p class="product-usp">([\s\S]*?)<\/p>/)[1];const guide=id==='ph-test'?source.match(/<div class="ph-reading">[\s\S]*?<p class="product-note">[\s\S]*?<\/p>/)[0]:'';return `<section class="feature ${id==='gel-probiotic'?'feature-gel':'feature-ph'}" id="${id}"><div class="wrap"><div class="spread">${gallery(id,name,slides,spec)}<div class="story"><h2>${subtitle}<em>${name}</em></h2><p class="intro">${intro}</p>${points}${guide}<div class="buy"><a class="btn" href="#order" data-select="${id}">Đặt mua ngay</a></div></div></div></div></section>`};

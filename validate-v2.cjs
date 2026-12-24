@@ -28,3 +28,5 @@ for(const [key,data] of Object.entries(assets)){
  const path=__dirname+'/asset-'+key+(key==='logo'?'.png':'.jpg');
  assert.equal(fs.readFileSync(path).toString('base64'),data.split(',')[1],key);
 }
+
+assert.deepEqual([...html.matchAll(/class="symptom-symbol symbol-\d"[^>]*><img data-asset="([^"]+)"/g)].map(m=>m[1]),['symptoms','odor','itch','symptoms']);
