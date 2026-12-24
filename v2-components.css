@@ -45,3 +45,9 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 .ph-diagram div{display:flex;align-items:center;gap:4cqw;background:#ffffffb8;border-radius:3cqw;padding:2cqw 3cqw}
 .ph-diagram .ph-icon{width:13cqw;height:13cqw;padding:1.6cqw;border-radius:2.4cqw}
 @media(max-width:360px){.gallery-controls{gap:6px}.gallery-dots{gap:6px}}
+.symptom-symbol{width:clamp(84px,8vw,108px);border-radius:12px;align-self:center}
+.symptom-symbol img{width:204%;height:204%;left:-1%;top:-1%}
+.symbol-1 img,.symbol-3 img{left:-103%}
+.symbol-2 img,.symbol-3 img{top:-103%}
+@media(max-width:1100px){.symptom-card:before{display:none}}
+@media(max-width:760px){.symptom-symbol{width:clamp(78px,23vw,104px);align-self:flex-start}}
