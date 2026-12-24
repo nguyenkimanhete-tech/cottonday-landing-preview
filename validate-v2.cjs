@@ -32,5 +32,6 @@ for(const [key,data] of Object.entries(assets)){
 assert.deepEqual([...html.matchAll(/class="symptom-symbol symbol-\d"[^>]*><img data-asset="([^"]+)"/g)].map(m=>m[1]),['symptoms','odor','itch','symptoms']);
 
 assert(html.includes('class="picker-menu"'));
-assert(!html.includes('class="silk"'));
+assert(html.includes('<div class="silk" aria-hidden="true"><img data-asset="brandSilk"'));
+assert(!html.match(/<section id="brand">[\s\S]*?<\/section>/)[0].includes('data-asset="symptoms"'));
 assert.equal((html.match(/class="buyer-details"/g)||[]).length,1);

@@ -58,14 +58,11 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 .soft-solutions{border-radius:clamp(28px,5vw,88px) clamp(28px,5vw,88px) 0 0;background:linear-gradient(170deg,#f3e9f9,#fff9f6 76%);padding-bottom:0}
 .section-head p{max-width:68ch;text-align:left}
 .solution-closing{max-width:880px;margin:0 auto;padding:clamp(42px,6vw,92px) 0 clamp(64px,8vw,120px);color:#693560;font:italic 400 clamp(22px,2.2vw,34px)/1.5 Fraunces,Georgia,serif;text-align:left;text-wrap:balance}
-#brand{background:radial-gradient(ellipse at 10% 115%,#834672,transparent 60%),linear-gradient(120deg,#371942,#53285f);color:#fff9ff}
-#brand:before,#brand:after{content:'';position:absolute;z-index:-1;width:68vw;aspect-ratio:1.65;border:1px solid #f7c8ea38;border-radius:50%;left:-20vw;bottom:-28vw;transform:rotate(-19deg);box-shadow:0 0 0 24px #ffffff05,0 0 0 55px #ffffff04}
-#brand:after{inset:-35vw -28vw auto auto}
-.collection{min-height:0;padding-block:clamp(64px,7.5vw,120px)}
-.collection h2 em{color:#ffcfde}
-.collection>div:first-child p{color:#f2deee}
-.choices{background:#fffafc;color:var(--ink);border:0;border-radius:24px;padding:6px clamp(20px,3vw,44px);box-shadow:0 18px 52px #2b0c3533}
-.choice:last-child{border:0}
+.silk,.silk:after{position:absolute;inset:0;z-index:-1}
+.silk{overflow:hidden}
+.silk img{position:absolute;right:0;top:0;width:200%;height:200%;object-fit:cover;object-position:right top;opacity:.62}
+.silk:after{content:"";z-index:0;background:linear-gradient(105deg,#f7edfa9c,#fff8fa5e 45%,#fff7f9eb 72%)}
+@media(max-width:760px){.silk:after{background:linear-gradient(#fff6fc66,#fff6fcf5 60%)}}
 .variants img{mix-blend-mode:normal}
 .feature,#ginseng,.feature-gel{background:#fffcfa;padding-block:clamp(76px,8.5vw,144px)}
 #ginseng,.feature-gel{padding:0}
@@ -126,7 +123,7 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 }
 @media(max-width:760px){
  .soft-solutions .solution-closing{padding-block:35px 55px}
- .collection{padding-block:56px}
+
  .feature{padding-block:62px}
  #ginseng .wrap,.feature-gel .wrap{width:96%;padding:44px 3.5%}
  .feature .product-gallery{margin-inline:auto}
