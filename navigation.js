@@ -1,15 +1,9 @@
-
-
 const choices=document.querySelectorAll('.choice button');
 choices.forEach(button=>button.addEventListener('click',()=>{
-  const open=button.getAttribute('aria-expanded')==='true';
-  const before=button.getBoundingClientRect().top;
-  choices.forEach(item=>{
-    const expanded=item===button && !open;
-    item.setAttribute('aria-expanded',String(expanded));
-    document.getElementById(item.getAttribute('aria-controls')).hidden=!expanded;
-  });
-  if(innerWidth<=760)scrollBy({top:button.getBoundingClientRect().top-before,behavior:'instant'});
+  for(const item of choices){
+    item.setAttribute('aria-pressed',String(item===button));
+    document.getElementById(item.getAttribute('aria-controls')).toggleAttribute('inert',item!==button);
+  }
 }));
 const hero=document.querySelector('header');
 const motion=matchMedia('(prefers-reduced-motion: no-preference)');

@@ -6,14 +6,6 @@
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -24px 0px'});
   document.querySelectorAll('section').forEach(section=>section.querySelectorAll('.reveal-item').forEach((el,i)=>{el.style.setProperty('--stagger',Math.min(i*75,225)+'ms');observer.observe(el)}));
  }
- const videoDialog=document.getElementById('video-dialog'),frame=videoDialog.querySelector('iframe');
- document.querySelectorAll('[data-video]').forEach(button=>button.addEventListener('click',()=>{
-  document.getElementById('video-title').textContent=button.dataset.title;
-  frame.src='https://www.tiktok.com/player/v1/'+button.dataset.video+'?autoplay=1&rel=0';
-  videoDialog.querySelector('.video-fallback').href='https://www.tiktok.com/@'+button.dataset.author+'/video/'+button.dataset.video;
-  videoDialog.showModal();
- }));
- videoDialog.addEventListener('close',()=>frame.removeAttribute('src'));
  document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.close).close()));
  document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}));
  const privacyDialog=document.getElementById('privacy-dialog');

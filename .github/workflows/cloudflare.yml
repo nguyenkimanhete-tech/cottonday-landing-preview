@@ -33,7 +33,7 @@ jobs:
           node validate-v2.cjs
           node build-pages.cjs dist
           test -s dist/index.html
-          test "$(find dist -name '*.webp' | wc -l)" -eq 5
+          test "$(find dist -name '*.webp' | wc -l)" -eq 6
       - name: Check deployment settings
         id: config
         env:

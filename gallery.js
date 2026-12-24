@@ -31,7 +31,7 @@
   for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.mode===active));
   for(const input of inputs){
    input.disabled=group(input)!==active;
-   input.closest('label').hidden=input.disabled;
+   input.closest('label').toggleAttribute('inert',input.disabled);
   }
  }
  function switchMode(mode){

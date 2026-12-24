@@ -2,12 +2,12 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 assert(html.includes('cottonday-v2-complete-20261223'));
 assert.equal((html.match(/data-gallery>/g)||[]).length,2);
-assert.equal((html.match(/data-video=/g)||[]).length,5);
+assert.equal((html.match(/class="drive-link"/g)||[]).length,5);
 assert.equal((html.match(/name="productChoice"/g)||[]).length,6);
 assert.equal((html.match(/<section/g)||[]).length,12);
 assert(!/<summary>Thành phần thảo mộc/.test(html));
-for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'))[0];assert.equal((s.match(/Herbs/g)||[]).length,14);const [top,more]=s.split('<details class="more-herbs">');
-assert.equal(top.match(/Herbs/g).length,4);
+for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'))[0];assert.equal((s.match(/Herbs/g)||[]).length,10);const [top,more]=s.split('<details class="more-herbs">');
+assert.equal(top.match(/class="nutrient"/g).length,4);
 assert.equal(more.match(/Herbs/g).length,10)}
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'Repeated HTML IDs');
 for(const m of html.matchAll(/href="#([^\"]+)"/g))assert(ids.includes(m[1]),'Missing anchor '+m[1]);
