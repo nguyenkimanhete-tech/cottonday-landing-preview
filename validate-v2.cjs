@@ -21,3 +21,10 @@ const config=JSON.parse(html.match(/<script id="cottonday-config"[^>]*>([\s\S]*?
 for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!m[1].includes('application/json'))new vm.Script(m[2]);
 assert.equal(html,fs.readFileSync(__dirname+'/preview-v2.html','utf8'));
 console.log(JSON.stringify({verified:true,bytes:Buffer.byteLength(html),sections:12,galleries:4,reviewVideos:5,leadConnected:false}));
+
+assert.equal((html.match(/<button type="button" data-play/g)||[]).length,4);
+assert(html.includes('const intervalMs=1000;'));
+for(const [key,data] of Object.entries(assets)){
+ const path=__dirname+'/asset-'+key+(key==='logo'?'.png':'.jpg');
+ assert.equal(fs.readFileSync(path).toString('base64'),data.split(',')[1],key);
+}

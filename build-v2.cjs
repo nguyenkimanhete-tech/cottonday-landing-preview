@@ -2,6 +2,12 @@ const fs=require('node:fs');
 const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
 const original=read('original.html');
 const assets={...JSON.parse(original.match(/<script id="cottonday-assets" type="application\/json">([\s\S]*?)<\/script>/)[1]),...JSON.parse(read('v2-assets-extra.json'))};
+// Editable source photos override legacy inline data.
+for(const key of Object.keys(assets)){
+ const ext=key==='logo'?'png':'jpg';
+ const bytes=fs.readFileSync(__dirname+'/asset-'+key+'.'+ext);
+ assets[key]='data:image/'+(ext==='jpg'?'jpeg':'png')+';base64,'+bytes.toString('base64');
+}
 const section=id=>{const m=original.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'));if(!m)throw Error('Missing '+id);return m[0]};
 const image=(key,alt,eager=false)=>`<img data-asset="${key}" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
 const steps=['Quan sát vùng thử','Đối chiếu bảng màu','Đọc và ghi nhận'];
