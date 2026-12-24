@@ -1,0 +1,62 @@
+name: Deploy Cottonday to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      create_project:
+        description: Create a new Pages project before deploying (first run only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: cottonday-pages
+  cancel-in-progress: false
+jobs:
+  pages:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT: ${{ vars.CLOUDFLARE_PROJECT_NAME || 'cottonday-landing' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify landing page
+        run: |
+          node build-v2.cjs
+          node validate-v2.cjs
+          node build-pages.cjs dist
+          test -s dist/index.html
+          test "$(find dist -name '*.webp' | wc -l)" -eq 5
+      - name: Check deployment settings
+        id: config
+        env:
+          READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [[ "$READY" != true ]]; then
+            echo "::warning::Build only. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Actions secrets."
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Wrangler
+        if: steps.config.outputs.ready == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4.177.0
+      - name: Publish dist to Pages
+        if: steps.config.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CREATE: ${{ inputs.create_project }}
+        run: |
+          wrangler="$RUNNER_TEMP/cf/node_modules/.bin/wrangler"
+          if [[ "$CREATE" == true ]]; then
+            "$wrangler" pages project create "$PROJECT" --production-branch main
+          fi
+          "$wrangler" pages deploy dist --project-name "$PROJECT" --branch main --commit-hash "$GITHUB_SHA"
