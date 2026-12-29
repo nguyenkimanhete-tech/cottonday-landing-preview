@@ -332,7 +332,7 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
 .quote-controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #602a7540;color:#532565;background:#fff;font:22px Arial;cursor:pointer}
 .quote-controls button:nth-child(2){font-size:16px}
 .quote-controls button:is(:hover,:focus-visible){color:white;background:#552369}
-.buyer-quotes{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:18px}
+.buyer-quotes{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 36px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:18px}
 .buyer-quotes::-webkit-scrollbar{display:none}
 .buyer-quotes article{scroll-snap-align:start;min-width:0}
 .quote-pack{display:flex;flex:none;width:84px;align-items:center}

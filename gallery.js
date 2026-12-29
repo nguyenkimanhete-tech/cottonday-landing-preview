@@ -66,10 +66,10 @@
  function schedule(){
    clearTimeout(timer)
    if(visible&&!document.hidden&&!paused&&!hover&&document.activeElement!==track)
-      timer=setTimeout(()=>move(1),7000)
+      timer=setTimeout(()=>move(1),6000)
  }
  function move(direction){
-   const step=track.children[1].offsetLeft-track.children[0].offsetLeft
+   const step=track.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap)
    const last=Math.round((track.scrollWidth-track.clientWidth)/step)
    const target=Math.round(track.scrollLeft/step)+direction
    const wrap=target<0||target>last
