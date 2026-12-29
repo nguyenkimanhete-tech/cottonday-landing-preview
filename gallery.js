@@ -58,3 +58,36 @@
   observer.observe(document.querySelector('footer'));
  }
 })();
+;(()=>{
+ const track=document.querySelector('.buyer-quotes')
+ const [prev,pause,next]=document.querySelectorAll('.quote-controls button')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let paused=motion.matches,hover=false,visible=false,timer
+ function schedule(){
+   clearTimeout(timer)
+   if(visible&&!document.hidden&&!paused&&!hover&&document.activeElement!==track)
+      timer=setTimeout(()=>move(1),7000)
+ }
+ function move(direction){
+   const step=track.children[1].offsetLeft-track.children[0].offsetLeft
+   const last=Math.round((track.scrollWidth-track.clientWidth)/step)
+   const target=Math.round(track.scrollLeft/step)+direction
+   const wrap=target<0||target>last
+   track.scrollTo({left:(target<0?last:target>last?0:target)*step,behavior:wrap||motion.matches?'instant':'smooth'})
+   schedule()
+ }
+ function update(){
+   pause.textContent=paused?'▶':'Ⅱ'
+   pause.setAttribute('aria-label',paused?'Tiếp tục chuyển phản hồi':'Tạm dừng chuyển phản hồi')
+   schedule()
+ }
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ pause.onclick=()=>{paused=!paused;update()}
+ track.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;schedule()}}
+ track.onpointerleave=()=>{hover=false;schedule()}
+ for(const event of ['focus','blur','scroll','touchend'])track.addEventListener(event,schedule,{passive:true})
+ document.addEventListener('visibilitychange',schedule)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.25}).observe(track)
+ update()
+})()
