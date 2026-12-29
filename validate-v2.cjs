@@ -4,7 +4,8 @@ assert(html.includes('cottonday-v2-complete-20261223'));
 assert.equal((html.match(/data-gallery>/g)||[]).length,2);
 assert.equal((html.match(/<video playsinline/g)||[]).length,5);
 assert.equal((html.match(/name="productChoice"/g)||[]).length,6);
-assert.equal((html.match(/<section/g)||[]).length,12);
+assert.equal((html.match(/<section/g)||[]).length,13);
+assert.equal((html.match(/<blockquote>/g)||[]).length,4);
 assert(!/<summary>Thành phần thảo mộc/.test(html));
 for(const id of ['snow-lotus','ginseng']){const s=html.match(new RegExp('<section[^>]+id="'+id+'"[\\s\\S]*?<\\/section>'))[0];assert.equal((s.match(/Herbs/g)||[]).length,10);const [top,more]=s.split('<details class="more-herbs">');
 assert.equal(top.match(/class="nutrient"/g).length,4);
@@ -22,7 +23,7 @@ const assets=JSON.parse(html.match(/<script id="cottonday-assets"[^>]*>([\s\S]*?
 const config=JSON.parse(html.match(/<script id="cottonday-config"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.equal(config.leadEndpoint,'');assert(html.includes("form-action 'none'"));assert(html.includes('type="submit" disabled'));
 for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!m[1].includes('application/json'))new vm.Script(m[2]);
 assert.equal(html,fs.readFileSync(__dirname+'/preview-v2.html','utf8'));
-console.log(JSON.stringify({verified:true,bytes:Buffer.byteLength(html),sections:12,galleries:2,reviewVideos:5,leadConnected:false}));
+console.log(JSON.stringify({verified:true,bytes:Buffer.byteLength(html),sections:13,galleries:2,reviewVideos:5,leadConnected:false}));
 
 assert(!html.includes('data-play'));
 assert(!html.includes('intervalMs'));

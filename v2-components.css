@@ -323,3 +323,17 @@ dialog{border:1px solid #e2d1e9;background:#fffbff;color:var(--ink);padding:25px
  .product-bar a{flex-direction:column;font-size:clamp(10px,2.85vw,13px);gap:3px;padding:2px;text-align:center}
  .product-bar img{height:30px;width:52px}
 }
+
+#danh-gia{padding:clamp(44px,6vw,88px) 0;background:linear-gradient(120deg,#f4ecfa,#fff4f5);color:#361947}
+#feedback-heading{font-size:clamp(30px,4vw,52px);line-height:1.14;text-wrap:balance;margin:0 0 32px}
+.buyer-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.buyer-quotes article{margin:0;display:flex;flex-direction:column;background:#fffc;box-shadow:0 5px 22px #46225408;border-radius:20px;padding:clamp(18px,2vw,30px)}
+.buyer-quotes header,.buyer-quotes article>div{display:flex;align-items:center;gap:16px}
+.buyer-quotes header{font-size:16px;line-height:1.4}
+.buyer-quotes img{width:76px;height:48px;object-fit:contain}
+.buyer-quotes blockquote{margin:18px 0 24px;font-size:16px;line-height:1.7;text-wrap:pretty}
+.buyer-quotes article>div{margin-top:auto;justify-content:space-between;border-top:1px solid #4223541a;padding-top:14px;color:#735f79;font-size:13px}
+@media(max-width:700px){.buyer-quotes{grid-template-columns:1fr;gap:12px}.buyer-quotes blockquote{font-size:15px;margin:12px 0 16px}}
+
+.buyer-quotes header{background:none;overflow:visible}
+.buyer-quotes header::before,.buyer-quotes header::after{content:none}
